@@ -10,7 +10,6 @@ from mwispDBSCAN import MWISPDBSCAN
 doMWdbscan= MWISPDBSCAN()
 
 
-
 if 1: #an example
     #rawCOFITS = "../fcrao_rep_m.fits"
     rawCOFITS = "Q1Sub.fits"
@@ -27,8 +26,6 @@ if 1: #an example
     doMWdbscan.produceCleanFITS() # 输出帅选后的fits，只包含有选择的图
 
     doMWdbscan.produceMask(doMWdbscan.rawCOFITS, doMWdbscan.cleanFITSName ) # 把云之外的voxel屏蔽掉
-
-
     doMWdbscan.produceIndividualClouds( doMWdbscan.rawCOFITS, doMWdbscan.cleanFITSName ,doMWdbscan.cleanCatName  ) #输出每一个云的子fits，每个云外的位置都被mask了
 
 ```
