@@ -1,7 +1,9 @@
 
+
+
 Usage of DBSCAN code
 
-  
+```python
 from myPYTHON import *
 from mwispDBSCAN import MWISPDBSCAN
 
@@ -29,3 +31,5 @@ if 1: #an example
 
 
     doMWdbscan.produceIndividualClouds( doMWdbscan.rawCOFITS, doMWdbscan.cleanFITSName ,doMWdbscan.cleanCatName  )
+
+```
