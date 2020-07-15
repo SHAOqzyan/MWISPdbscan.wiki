@@ -15,21 +15,20 @@ if 1: #an example
     #rawCOFITS = "../fcrao_rep_m.fits"
     rawCOFITS = "Q1Sub.fits"
 
-    doMWdbscan.rawCOFITS =  rawCOFITS
-    doMWdbscan.rmsFITS = None #you can provde rms fits if you hae one
+    doMWdbscan.rawCOFITS =  rawCOFITS #CO FITS
+    doMWdbscan.rmsFITS = None #you can provde rms fits if you have one,优先使用
     doMWdbscan.averageRMS = 0.5 # if you do not have an rm fits file, use an average rms
 
-    doMWdbscan.setDBSCANParameters( cutoff_sigma=2,minPts=4,connectivity= 1 )
-    doMWdbscan.processPath = './'
+    doMWdbscan.setDBSCANParameters( cutoff_sigma=2, minPts=4,connectivity= 1 ) #DBSCAN参数，一般不需要动，除非要调节DBSCAN的结果
+    doMWdbscan.processPath = './' # 输出目录，以防本地磁盘空间不够
 
-    doMWdbscan.computeDBSCAN()
-    doMWdbscan.getCatFromLabelArray(doClean=True) #by cleaning, we remove noise clusters
-    doMWdbscan.produceCleanFITS()
+    doMWdbscan.computeDBSCAN() #计算DBSCAN函数
+    doMWdbscan.getCatFromLabelArray(doClean=True) # doCLean的意思是提前删除噪声cluster，避免计算噪声cluster的参数，目的是提高计算速度
+    doMWdbscan.produceCleanFITS() # 输出帅选后的fits，只包含有选择的图
+
+    doMWdbscan.produceMask(doMWdbscan.rawCOFITS, doMWdbscan.cleanFITSName ) # 把云之外的voxel屏蔽掉
 
 
-    doMWdbscan.produceMask(doMWdbscan.rawCOFITS, doMWdbscan.cleanFITSName ) # labelFITSName may be none if the computeDBSCAN() dot no process, you need to
-
-
-    doMWdbscan.produceIndividualClouds( doMWdbscan.rawCOFITS, doMWdbscan.cleanFITSName ,doMWdbscan.cleanCatName  )
+    doMWdbscan.produceIndividualClouds( doMWdbscan.rawCOFITS, doMWdbscan.cleanFITSName ,doMWdbscan.cleanCatName  ) #输出每一个云的子fits，每个云外的位置都被mask了
 
 ```
