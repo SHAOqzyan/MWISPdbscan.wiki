@@ -14,9 +14,9 @@ if 1: #an example
     #rawCOFITS = "../fcrao_rep_m.fits"
     rawCOFITS = "Q1Sub.fits"
 
-    doMWdbscan.rawCOFITS =  rawCOFITS #CO FITS
-    doMWdbscan.rmsFITS = None #you can provde rms fits if you have one,优先使用
-    doMWdbscan.averageRMS = 0.5 # if you do not have an rm fits file, use an average rms
+    doMWdbscan.rawCOFITS =  rawCOFITS #原始CO FITS
+    doMWdbscan.rmsFITS = None # 推荐使用，程序会优先选择
+    doMWdbscan.averageRMS = 0.5 # 不建议使用，不能精确到每条谱线的噪声
 
     doMWdbscan.setDBSCANParameters( cutoff_sigma=2, minPts=4,connectivity= 1 ) #DBSCAN参数，一般不需要动，除非要调节DBSCAN的结果
     doMWdbscan.processPath = './' # 输出目录，以防本地磁盘空间不够
